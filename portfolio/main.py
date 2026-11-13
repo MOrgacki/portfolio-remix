@@ -317,8 +317,51 @@ class Main:
                 margin_bottom="1rem"
             ),
 
+            # Highlighted superpower: problem solving
+            rx.box(
+                rx.hstack(
+                    rx.icon("zap", size=22, color="#fbbf24", flex_shrink="0"),
+                    rx.vstack(
+                        rx.text(
+                            rx.cond(
+                                State.language == "pl",
+                                get_translation("pl", "about_superpower_label"),
+                                get_translation("en", "about_superpower_label")
+                            ),
+                            font_size="0.75rem",
+                            font_weight="700",
+                            letter_spacing="0.08em",
+                            text_transform="uppercase",
+                            color="#fbbf24",
+                        ),
+                        rx.text(
+                            rx.cond(
+                                State.language == "pl",
+                                get_translation("pl", "about_superpower"),
+                                get_translation("en", "about_superpower")
+                            ),
+                            color="white",
+                            font_weight="600",
+                            line_height="1.6",
+                        ),
+                        spacing="1",
+                        align="start",
+                    ),
+                    spacing="3",
+                    align="start",
+                ),
+                width="100%",
+                padding="0.9rem 1rem",
+                border_radius="12px",
+                border="1px solid rgba(251, 191, 36, 0.5)",
+                background="linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(249, 115, 22, 0.08))",
+                box_shadow="0 0 24px rgba(251, 191, 36, 0.15)",
+                text_align="left",
+            ),
+
             # Skills tags
             rx.flex(
+                rx.badge("Problem Solving", color_scheme="amber"),
                 rx.badge("AI Orchestration", color_scheme="cyan"),
                 rx.badge("Business Automation", color_scheme="blue"),
                 rx.badge("Quality Strategy", color_scheme="purple"),

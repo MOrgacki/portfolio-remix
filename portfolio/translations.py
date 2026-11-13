@@ -140,7 +140,7 @@ TRANSLATIONS = {
         # Case Studies page
         "case_studies_title": "Case Studies",
         "case_studies_subtitle": "How I Solve Real Business & Technical Problems",
-        "case_studies_intro": "I'm a problem solver with no limits. Whether it's business challenges, technical debt, or quality issues - I find solutions that work. Here are real examples of problems I've tackled and the measurable results I delivered.",
+        "case_studies_intro": "I'm a problem solver with no limits. Whether it's business challenges, technical debt, or quality issues - I find solutions that work, especially simple, fast workarounds for problems others had written off as unsolvable. Here are real examples of problems I've tackled and the measurable results I delivered.",
         "case_studies_cta": "Ready to solve your challenges? Let's talk.",
 
         "service_relations_desc": "Running projects from requirements to release: planning, prioritisation and risk control, clear stakeholder communication, and aligning technical and QA work with business goals.",
@@ -151,6 +151,8 @@ TRANSLATIONS = {
         "about_title": "👋 What I bring to your business",
         "about_intro_1": "I help businesses deliver quality through intelligent automation, AI orchestration, and process optimization, going far beyond traditional testing.",
         "about_intro_2": "From designing AI agents and automation pipelines to building quality strategies, I bridge technical solutions with measurable business outcomes.",
+        "about_superpower_label": "My superpower",
+        "about_superpower": "Problem solving. I quickly find simple, practical workarounds for problems that until now were considered unsolvable.",
         "about_chat_button": "Chat with my AI Assistant",
         "about_chat_title": "ai_assistant.chat",
         "about_file_title": "about_me.txt",
@@ -382,7 +384,7 @@ TRANSLATIONS = {
         # Strona Studia Przypadków
         "case_studies_title": "Studia Przypadków",
         "case_studies_subtitle": "Jak Rozwiązuję Prawdziwe Problemy Biznesowe i Techniczne",
-        "case_studies_intro": "Jestem rozwiązywaczem problemów bez ograniczeń. Czy to wyzwania biznesowe, dług techniczny czy problemy z jakością - znajduję rozwiązania, które działają. Oto prawdziwe przykłady problemów, z którymi się zmierzyłem i mierzalne rezultaty, które dostarczyłem.",
+        "case_studies_intro": "Jestem rozwiązywaczem problemów bez ograniczeń. Czy to wyzwania biznesowe, dług techniczny czy problemy z jakością - znajduję rozwiązania, które działają, zwłaszcza proste i szybkie obejścia problemów, które inni uznali za nierozwiązywalne. Oto prawdziwe przykłady problemów, z którymi się zmierzyłem i mierzalne rezultaty, które dostarczyłem.",
         "case_studies_cta": "Gotowy rozwiązać swoje wyzwania? Porozmawiajmy.",
 
         "service_relations_desc": "Prowadzenie projektów od wymagań do wdrożenia: planowanie, priorytetyzacja i kontrola ryzyk, sprawna komunikacja z interesariuszami oraz łączenie prac technicznych i QA z celami biznesowymi.",
@@ -393,6 +395,8 @@ TRANSLATIONS = {
         "about_title": "👋 Co wnoszę do Twojego biznesu",
         "about_intro_1": "Pomagam firmom osiągać jakość przez inteligentną automatyzację, orkiestrację AI i optymalizację procesów, daleko poza tradycyjnym testowaniem.",
         "about_intro_2": "Łączę rozwiązania techniczne z mierzalnymi wynikami biznesowymi, od projektowania agentów AI i pipeline'ów automatyzacji po strategie jakości.",
+        "about_superpower_label": "Moja supermoc",
+        "about_superpower": "Rozwiązywanie problemów. Szybko znajduję proste, praktyczne obejścia problemów, które do tej pory uchodziły za nierozwiązywalne.",
         "about_chat_button": "Czat z moim Asystentem AI",
         "about_chat_title": "asystent_ai.czat",
         "about_file_title": "o_mnie.txt",
