@@ -1,0 +1,437 @@
+---
+// AI Implementation offer: how a collaboration runs (5 steps), what the client gains, why me,
+// ways to work together and common questions.
+import {
+  ArrowDown,
+  ArrowRight,
+  CalendarDays,
+  ChartColumn,
+  ChevronDown,
+  Compass,
+  Factory,
+  FileText,
+  GraduationCap,
+  Handshake,
+  Layers,
+  LockKeyhole,
+  Mail,
+  Megaphone,
+  MessageSquareText,
+  Package,
+  PiggyBank,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Target,
+  TrendingUp,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import T from '../components/T.astro';
+import AiProcess from '../components/sections/AiProcess.astro';
+import { url } from '../lib/url';
+
+const CALENDLY = 'https://calendly.com/marcinorgacki/15min';
+
+const stats = [
+  { v: 'ai_stat_1_value', l: 'ai_stat_1_label', c: 'c-cyan' },
+  { v: 'ai_stat_2_value', l: 'ai_stat_2_label', c: 'c-purple' },
+  { v: 'ai_stat_3_value', l: 'ai_stat_3_label', c: 'c-green' },
+] as const;
+
+const uses = [
+  { icon: MessageSquareText, c: 'c-cyan', t: 'ai_use_1_title', d: 'ai_use_1_desc' },
+  { icon: FileText, c: 'c-blue', t: 'ai_use_2_title', d: 'ai_use_2_desc' },
+  { icon: Factory, c: 'c-orange', t: 'ai_use_3_title', d: 'ai_use_3_desc' },
+  { icon: Package, c: 'c-green', t: 'ai_use_4_title', d: 'ai_use_4_desc' },
+  { icon: Megaphone, c: 'c-pink', t: 'ai_use_5_title', d: 'ai_use_5_desc' },
+  { icon: ChartColumn, c: 'c-purple', t: 'ai_use_6_title', d: 'ai_use_6_desc' },
+] as const;
+
+const gains = [
+  { icon: TrendingUp, c: 'c-cyan', t: 'ai_gain_1_title', d: 'ai_gain_1_desc' },
+  { icon: PiggyBank, c: 'c-green', t: 'ai_gain_2_title', d: 'ai_gain_2_desc' },
+  { icon: Rocket, c: 'c-blue', t: 'ai_gain_3_title', d: 'ai_gain_3_desc' },
+  { icon: ShieldCheck, c: 'c-purple', t: 'ai_gain_4_title', d: 'ai_gain_4_desc' },
+  { icon: LockKeyhole, c: 'c-pink', t: 'ai_gain_5_title', d: 'ai_gain_5_desc' },
+  { icon: GraduationCap, c: 'c-orange', t: 'ai_gain_6_title', d: 'ai_gain_6_desc' },
+] as const;
+
+const why = [
+  { icon: ShieldCheck, t: 'ai_why_1_title', d: 'ai_why_1_desc' },
+  { icon: Handshake, t: 'ai_why_2_title', d: 'ai_why_2_desc' },
+  { icon: Compass, t: 'ai_why_3_title', d: 'ai_why_3_desc' },
+  { icon: Target, t: 'ai_why_4_title', d: 'ai_why_4_desc', href: 'case-studies/' },
+] as const;
+
+const models = [
+  { icon: Search, c: 'c-cyan', t: 'ai_model_1_title', d: 'ai_model_1_desc', s: 'ai_model_1_steps' },
+  {
+    icon: Rocket,
+    c: 'c-purple',
+    t: 'ai_model_2_title',
+    d: 'ai_model_2_desc',
+    s: 'ai_model_2_steps',
+  },
+  {
+    icon: Layers,
+    c: 'c-green',
+    t: 'ai_model_3_title',
+    d: 'ai_model_3_desc',
+    s: 'ai_model_3_steps',
+  },
+] as const;
+
+const faq = [
+  { q: 'ai_faq_1_q', a: 'ai_faq_1_a' },
+  { q: 'ai_faq_2_q', a: 'ai_faq_2_a' },
+  { q: 'ai_faq_3_q', a: 'ai_faq_3_a' },
+  { q: 'ai_faq_4_q', a: 'ai_faq_4_a' },
+  { q: 'ai_faq_5_q', a: 'ai_faq_5_a' },
+] as const;
+---
+
+<BaseLayout titleKey="page_title_ai" descriptionKey="page_description_ai" nav="ai">
+  <div class="page">
+    <header class="page-header" data-reveal>
+      <h1 class="page-title gradient-text">
+        <T k="ai_title" />
+      </h1>
+      <T k="ai_subtitle" as="p" class="page-subtitle" />
+      <T k="ai_lead" as="p" class="page-lead" />
+      <div class="actions">
+        <a class="btn btn-primary" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+          <CalendarDays size={20} aria-hidden="true" />
+          <T k="ai_cta_book" />
+        </a>
+        <a class="btn btn-ghost" href="#process">
+          <T k="ai_cta_process" />
+          <ArrowDown size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+
+    <ul class="stats" role="list" data-reveal>
+      {stats.map(({ v, l, c }) => (
+        <li class={`stat ${c}`}>
+          <T k={v} class="stat-value" />
+          <T k={l} class="stat-label" />
+        </li>
+      ))}
+    </ul>
+
+    <section class="panel block" aria-labelledby="uses-title" data-reveal>
+      <h2 class="section-title gradient-text" id="uses-title">
+        <T k="ai_uses_title" />
+      </h2>
+      <T k="ai_uses_intro" as="p" class="section-intro" />
+      <ul class="grid three" role="list">
+        {uses.map(({ icon: UseIcon, c, t, d }) => (
+          <li class={`card ${c}`} data-reveal>
+            <span class="card-icon">
+              <UseIcon size={26} aria-hidden="true" />
+            </span>
+            <T k={t} as="h3" class="card-title" />
+            <T k={d} as="p" class="card-text" />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <AiProcess />
+
+    <section class="panel block" aria-labelledby="gains-title" data-reveal>
+      <h2 class="section-title gradient-text" id="gains-title">
+        <T k="ai_gains_title" />
+      </h2>
+      <ul class="grid three" role="list">
+        {gains.map(({ icon: GainIcon, c, t, d }) => (
+          <li class={`card ${c}`} data-reveal>
+            <span class="card-icon">
+              <GainIcon size={26} aria-hidden="true" />
+            </span>
+            <T k={t} as="h3" class="card-title" />
+            <T k={d} as="p" class="card-text" />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="panel block" aria-labelledby="why-title" data-reveal>
+      <h2 class="section-title gradient-text" id="why-title">
+        <T k="ai_why_title" />
+      </h2>
+      <ul class="why" role="list">
+        {why.map((item) => {
+          const WhyIcon = item.icon;
+          return (
+            <li class="why-item" data-reveal>
+              <WhyIcon size={24} class="why-icon" aria-hidden="true" />
+              <div>
+                <T k={item.t} as="h3" class="why-title" />
+                <p class="why-text">
+                  <T k={item.d} />
+                  {'href' in item && (
+                    <>
+                      {' '}
+                      <a class="inline-link" href={url(item.href)}>
+                        <T k="nav_case_studies" />
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="panel block" aria-labelledby="models-title" data-reveal>
+      <h2 class="section-title gradient-text" id="models-title">
+        <T k="ai_models_title" />
+      </h2>
+      <ul class="grid models" role="list">
+        {models.map(({ icon: ModelIcon, c, t, d, s }) => (
+          <li class={`card model ${c}`} data-reveal>
+            <span class="card-icon">
+              <ModelIcon size={26} aria-hidden="true" />
+            </span>
+            <T k={t} as="h3" class="card-title" />
+            <T k={d} as="p" class="card-text" />
+            <span class="badge">
+              <T k={s} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="panel block faq-panel" aria-labelledby="faq-title" data-reveal>
+      <h2 class="section-title gradient-text" id="faq-title">
+        <T k="ai_faq_title" />
+      </h2>
+      <div class="faq">
+        {faq.map(({ q, a }) => (
+          <details class="faq-item">
+            <summary>
+              <T k={q} />
+              <ChevronDown size={20} class="chev" aria-hidden="true" />
+            </summary>
+            <T k={a} as="p" class="faq-answer" />
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel final" data-reveal>
+      <T k="ai_final_cta" as="p" class="final-text" />
+      <div class="actions">
+        <a class="btn btn-primary" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+          <CalendarDays size={20} aria-hidden="true" />
+          <T k="contact_cta_book" />
+        </a>
+        <a class="btn btn-ghost" href={url('contact/')}>
+          <Mail size={18} aria-hidden="true" />
+          <T k="case_get_in_touch" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .btn-ghost {
+    border-color: rgba(0, 212, 255, 0.45);
+    background: rgba(0, 212, 255, 0.08);
+    color: var(--accent-text);
+  }
+  .btn-ghost:hover {
+    background: rgba(0, 212, 255, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1.25rem 1rem;
+    border: 1px solid rgba(var(--c), 0.25);
+    border-radius: var(--radius-lg);
+    background: rgba(var(--c), 0.06);
+    text-align: center;
+  }
+  .stat :global(.stat-value) {
+    color: color-mix(in srgb, rgb(var(--c)) 65%, white);
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .stat :global(.stat-label) {
+    color: var(--gray-300);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .block {
+    margin-bottom: 3rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .block :global(.section-intro) {
+    max-width: 720px;
+    margin: -1rem auto 2rem;
+    color: var(--gray-400);
+    text-align: center;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(var(--c), 0.2);
+    border-radius: var(--radius-lg);
+    background: rgba(var(--c), 0.05);
+    transition: var(--transition);
+  }
+  .card:hover {
+    border-color: rgba(var(--c), 0.45);
+    background: rgba(var(--c), 0.08);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius);
+    background: rgba(var(--c), 0.14);
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+  }
+  .card :global(.card-title) {
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .card :global(.card-text) {
+    color: var(--gray-400);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .model .badge {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .why {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.25rem 2rem;
+  }
+  .why-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .why-item :global(.why-icon) {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--accent-text);
+  }
+  .why-item :global(.why-title) {
+    margin-bottom: 0.25rem;
+    color: #fff;
+    font-size: 1.1rem;
+  }
+  .why-text {
+    color: var(--gray-400);
+    line-height: 1.6;
+  }
+  .inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+
+  .faq-panel {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .faq-item {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .faq-item[open] {
+    border-color: rgba(0, 212, 255, 0.35);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0.9rem 1.1rem;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.chev) {
+    flex-shrink: 0;
+    color: var(--accent-text);
+    transition: transform 0.25s ease;
+  }
+  .faq-item[open] summary :global(.chev) {
+    transform: rotate(180deg);
+  }
+  .faq-item :global(.faq-answer) {
+    padding: 0 1.1rem 1rem;
+    color: var(--gray-300);
+    line-height: 1.7;
+  }
+
+  .final {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .final :global(.final-text) {
+    color: var(--gray-200);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+</style>

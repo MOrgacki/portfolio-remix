@@ -1,7 +1,7 @@
 ---
 // Port of portfolio/header.py (desktop nav + mobile drawer).
 import { Image } from 'astro:assets';
-import { Briefcase, Trophy, SquareLibrary, Mail, House, Menu, X } from '@lucide/astro';
+import { Briefcase, Trophy, SquareLibrary, Mail, House, Menu, Sparkles, X } from '@lucide/astro';
 import T from './T.astro';
 import profile from '../assets/profile.png';
 import { both } from '../i18n';
@@ -15,6 +15,7 @@ const { current } = Astro.props;
 
 const items = [
   { key: 'home', label: 'nav_home', href: '', icon: House },
+  { key: 'ai', label: 'nav_ai', href: 'ai-implementation/', icon: Sparkles },
   { key: 'experience', label: 'nav_experience', href: 'experience/', icon: Briefcase },
   { key: 'case_studies', label: 'nav_case_studies', href: 'case-studies/', icon: Trophy },
   { key: 'projects', label: 'nav_projects', href: 'projects/', icon: SquareLibrary },
@@ -32,7 +33,7 @@ const closeLabel = both('menu_close');
   <nav class="nav-desktop" aria-label="Main">
     <ul role="list">
       {items.map(({ key, label, href, icon: Icon }) => (
-        <li>
+        <li class:list={{ 'nav-ai': key === 'ai' }}>
           <a href={url(href)} aria-current={current === key ? 'page' : undefined}>
             <Icon size={16} aria-hidden="true" />
             <T k={label} />
@@ -73,7 +74,7 @@ const closeLabel = both('menu_close');
   <nav aria-label="Mobile">
     <ul role="list">
       {items.map(({ key, label, href, icon: Icon }) => (
-        <li>
+        <li class:list={{ 'nav-ai': key === 'ai' }}>
           <a href={url(href)} aria-current={current === key ? 'page' : undefined}>
             <Icon size={20} aria-hidden="true" />
             <T k={label} />
@@ -136,6 +137,19 @@ const closeLabel = both('menu_close');
     font-weight: 500;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* AI implementation is a separate offer from the IT pages that follow it: set it apart. */
+  .nav-desktop .nav-ai {
+    margin-right: 0.5rem;
+    padding-right: 0.75rem;
+    border-right: 1px solid var(--border-strong);
+  }
+  .nav-ai a:not([aria-current='page']) {
+    color: var(--accent-text);
+  }
+  .drawer .nav-ai {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-strong);
   }
   .nav-desktop a:hover {
     background: rgba(0, 212, 255, 0.1);

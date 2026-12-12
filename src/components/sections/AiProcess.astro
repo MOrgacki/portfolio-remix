@@ -1,0 +1,155 @@
+---
+// The 5-step AI implementation process on /ai-implementation: what happens at each step and
+// what the client gets from it.
+import { CircleCheck } from '@lucide/astro';
+import T from '../T.astro';
+import { aiSteps } from '../../lib/ai';
+---
+
+<section class="panel process" id="process" aria-labelledby="process-title" data-reveal>
+  <h2 class="section-title gradient-text" id="process-title">
+    <T k="ai_process_title" />
+  </h2>
+  <T k="ai_process_intro" as="p" class="intro" />
+
+  <ol class="steps" role="list">
+    {aiSteps.map((s) => (
+      <li class={`step c-${s.color}`} data-reveal>
+        <span class="num" aria-hidden="true">
+          {s.n}
+        </span>
+        <div class="body">
+          <T k={s.titleKey} as="h3" class="step-title" />
+          <T k={s.descKey} as="p" class="step-text" />
+          <p class="get">
+            <CircleCheck size={18} class="get-icon" aria-hidden="true" />
+            <span>
+              <span class="get-label">
+                <T k="ai_you_get" />:
+              </span>{' '}
+              <T k={s.getKey} />
+            </span>
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .process {
+    margin-bottom: 3rem;
+  }
+  .process :global(.intro) {
+    max-width: 720px;
+    margin: -1rem auto 2rem;
+    color: var(--gray-400);
+    text-align: center;
+  }
+  .steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+  }
+  /* Rail connecting the step numbers. */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: calc(1.25rem - 1px);
+    width: 2px;
+    background: linear-gradient(
+      rgb(var(--tech-cyan)),
+      rgb(var(--tech-purple)),
+      rgb(var(--tech-green))
+    );
+    opacity: 0.35;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .num {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid rgba(var(--c), 0.7);
+    border-radius: var(--radius-full);
+    background: var(--bg-1);
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+    font-weight: 800;
+    box-shadow: 0 0 18px rgba(var(--c), 0.35);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(var(--c), 0.2);
+    border-radius: var(--radius-lg);
+    background: rgba(var(--c), 0.05);
+    transition: var(--transition);
+  }
+  .step:hover .body {
+    border-color: rgba(var(--c), 0.45);
+    background: rgba(var(--c), 0.08);
+  }
+  .body :global(.step-title) {
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .body :global(.step-text) {
+    color: var(--gray-400);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .get {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--gray-200);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .get :global(.get-icon) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: rgb(var(--tech-green));
+  }
+  .get-label {
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+  }
+  /* Wide screens: description on the left, "you get" box on the right. */
+  @media (min-width: 900px) {
+    .body {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 2rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .body :global(.step-title),
+    .body :global(.step-text) {
+      grid-column: 1;
+    }
+    .get {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: rgba(var(--c), 0.08);
+      border: 1px dashed rgba(var(--c), 0.35);
+    }
+  }
+</style>

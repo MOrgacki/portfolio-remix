@@ -15,6 +15,7 @@ import SocialLinks from '../SocialLinks.astro';
       👋
     </span>
   </h1>
+  <T k="home_tagline" as="p" class="tagline" />
   <SocialLinks />
   <a class="scroll-hint" href="#about">
     <span class="visually-hidden">
@@ -57,6 +58,14 @@ import SocialLinks from '../SocialLinks.astro';
     /* The gradient is clipped to the text box; leave room for descenders (the "g"). */
     padding-bottom: 0.2em;
     margin-bottom: -0.1em;
+  }
+  .hero :global(.tagline) {
+    max-width: 640px;
+    margin-top: -0.25rem;
+    color: var(--gray-300);
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.5;
   }
   .wave {
     display: inline-block;

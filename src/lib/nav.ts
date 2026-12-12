@@ -1,1 +1,1 @@
-export type NavKey = 'home' | 'experience' | 'case_studies' | 'projects' | 'contact';
+export type NavKey = 'home' | 'ai' | 'experience' | 'case_studies' | 'projects' | 'contact';

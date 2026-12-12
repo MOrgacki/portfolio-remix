@@ -1,0 +1,149 @@
+---
+// Home: the two separate areas of work, each leading to its own part of the site.
+// AI implementation for manufacturing/trading companies, and IT projects & software quality.
+import { ArrowRight, Code, Sparkles } from '@lucide/astro';
+import T from '../T.astro';
+import { url } from '../../lib/url';
+
+const areas = [
+  {
+    icon: Sparkles,
+    c: 'c-cyan',
+    href: 'ai-implementation/',
+    title: 'home_area_ai_title',
+    forKey: 'home_area_ai_for',
+    desc: 'home_area_ai_desc',
+    cta: 'home_area_ai_cta',
+  },
+  {
+    icon: Code,
+    c: 'c-purple',
+    href: 'experience/',
+    title: 'home_area_it_title',
+    forKey: 'home_area_it_for',
+    desc: 'home_area_it_desc',
+    cta: 'home_area_it_cta',
+  },
+] as const;
+---
+
+<section class="areas" aria-labelledby="areas-title" data-reveal>
+  <h2 class="section-title gradient-text" id="areas-title">
+    <T k="home_areas_title" />
+  </h2>
+  <ul class="grid" role="list">
+    {areas.map((a) => {
+      const AreaIcon = a.icon;
+      return (
+        <li class={`area ${a.c}`} data-reveal>
+          <span class="icon">
+            <AreaIcon size={28} aria-hidden="true" />
+          </span>
+          <T k={a.forKey} as="p" class="for" />
+          <h3 class="title">
+            <a href={url(a.href)}>
+              <T k={a.title} />
+            </a>
+          </h3>
+          <T k={a.desc} as="p" class="desc" />
+          <span class="more" aria-hidden="true">
+            <T k={a.cta} />
+            <ArrowRight size={18} />
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .areas {
+    width: min(1000px, 100%);
+    margin: 1rem auto 3rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem;
+  }
+  .area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(var(--c), 0.3);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(var(--c), 0.16), transparent 60%),
+      rgba(12, 14, 32, 0.85);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .area:hover,
+  .area:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(var(--c), 0.6);
+    box-shadow: 0 20px 50px -20px rgba(var(--c), 0.45);
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.25rem;
+    border-radius: var(--radius);
+    background: rgba(var(--c), 0.15);
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+  }
+  .area :global(.for) {
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .title {
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+  .title a {
+    color: #fff;
+    text-decoration: none;
+  }
+  /* Stretched over the whole card, so a click anywhere opens the area. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .title a:focus-visible::after {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .area :global(.desc) {
+    color: var(--gray-300);
+    line-height: 1.6;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: color-mix(in srgb, rgb(var(--c)) 60%, white);
+    font-weight: 700;
+  }
+  .area:hover .more :global(svg) {
+    translate: 3px 0;
+  }
+  .more :global(svg) {
+    transition: translate 0.25s ease;
+  }
+</style>
