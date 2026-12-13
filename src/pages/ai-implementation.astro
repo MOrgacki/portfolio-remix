@@ -93,7 +93,7 @@ const faq = [
 <BaseLayout titleKey="page_title_ai" descriptionKey="page_description_ai" nav="ai">
   <div class="page">
     <header class="page-header" data-reveal>
-      <h1 class="page-title gradient-text">
+      <h1 class="page-title gradient-text ai-title">
         <T k="ai_title" />
       </h1>
       <T k="ai_subtitle" as="p" class="page-subtitle" />
@@ -241,6 +241,10 @@ const faq = [
 </BaseLayout>
 
 <style>
+  /* "Implementation" is one long word: at the global 2.5rem minimum it overflows a 320px screen. */
+  .ai-title {
+    font-size: clamp(2rem, 10vw, 4.5rem);
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;

@@ -102,6 +102,8 @@ html[data-lang='pl'] [lang='en'] {
   line-height: 1.15;
   letter-spacing: -0.04em;
   padding-block: 0.25rem;
+  /* A word longer than the screen wraps instead of scrolling the page sideways. */
+  overflow-wrap: break-word;
 }
 .page-subtitle {
   color: var(--gray-300);
